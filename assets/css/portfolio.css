@@ -1950,7 +1950,7 @@ ul { list-style: none; }
  
      .pmk-nav-inner {
        display: flex;
-       justify-content: space-between;
+       justify-content: flex-end;
        align-items: center;
      }
  
