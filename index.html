@@ -1858,7 +1858,8 @@
     if (hintLabel) hintLabel.textContent = meta.hint;
     if (ambientGlow) ambientGlow.setAttribute('data-theme', meta.theme);
 
-    // Reset card inner scroll position
+    // Reset page and card scroll position
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     var cardBody = nextCard.querySelector('.card-glass-frame');
     if (cardBody) cardBody.scrollTop = 0;
 
