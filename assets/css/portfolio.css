@@ -1885,6 +1885,177 @@ ul { list-style: none; }
 }
 
 /* ═══════════════════════════════════
+   SIDE QUESTS CARD (Card 04)
+   Modern light / holographic. Everything is namespaced sq-.
+   Reuses .bd-why, .bd-tags and .bd-section-tag from Builds.
+   Scales by adding .sq-card blocks: the grid auto-fills,
+   so no layout change is needed as projects are added.
+═══════════════════════════════════ */
+.card-ambient-glow[data-theme="holo"] {
+  background: radial-gradient(circle, #8b5cf6 0%, #06b6d4 50%, transparent 70%);
+  opacity: 0.22;
+}
+
+.sq-scope p { max-width: none; }
+
+.sq-intro {
+  position: relative;
+  overflow: hidden;
+  padding: 32px;
+  border-radius: 20px;
+  border: 1px solid rgba(124, 58, 237, 0.18);
+  background:
+    linear-gradient(rgba(79, 70, 229, 0.045) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(79, 70, 229, 0.045) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(135deg, rgba(139, 92, 246, 0.10), rgba(6, 182, 212, 0.08) 55%, #fff);
+  box-shadow: 0 18px 44px rgba(79, 70, 229, 0.08);
+}
+.sq-intro::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6, #06b6d4, #10b981);
+}
+.sq-title {
+  font-size: clamp(26px, 3.4vw, 40px);
+  font-weight: 800;
+  color: var(--text-bright);
+  letter-spacing: -1px;
+  line-height: 1.15;
+  max-width: none;
+  margin-bottom: 16px;
+}
+.sq-title em {
+  font-style: normal;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6 45%, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.sq-lede { font-size: 15px; }
+.sq-lede + .sq-lede { margin-top: 12px; }
+
+.sq-principles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+.sq-principle {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04), 0 8px 22px rgba(79, 70, 229, 0.07);
+  backdrop-filter: blur(8px);
+}
+.sq-principle b { font-size: 14px; color: var(--text-bright); }
+.sq-principle small { font-size: 12.5px; line-height: 1.45; color: var(--text); }
+.sq-principle-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  background: linear-gradient(135deg, #6366f1, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Filter chips */
+.sq-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.sq-chip {
+  padding: 6px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--border-2);
+  background: #fff;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.sq-chip:hover { border-color: #8b5cf6; color: var(--text-bright); }
+.sq-chip.sq-active {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6 55%, #06b6d4);
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.28);
+}
+
+/* Project grid: auto-fills, so any number of projects just flows */
+.sq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+.sq-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 18px 16px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 6%, white), #fff 45%);
+  border: 1px solid color-mix(in srgb, var(--c) 22%, var(--border));
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.sq-card[hidden] { display: none; }
+.sq-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 40%, #06b6d4));
+}
+.sq-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--c);
+  box-shadow: 0 16px 38px color-mix(in srgb, var(--c) 18%, transparent);
+}
+.sq-cat {
+  align-self: flex-start;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 9%, white);
+  border: 1px solid color-mix(in srgb, var(--c) 28%, transparent);
+  border-radius: 100px;
+  padding: 2px 10px;
+}
+.sq-card h3 { font-size: 16px; font-weight: 700; color: var(--text-bright); word-break: break-word; }
+.sq-card p { font-size: 13px; }
+.sq-card .bd-tags { margin-top: auto; }
+.sq-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.sq-demo { color: var(--c); font-weight: 700; }
+.sq-demo:hover { text-decoration: underline; }
+.sq-repo { color: var(--text-bright); }
+.sq-repo:hover { color: var(--c); }
+
+@media (max-width: 640px) {
+  .sq-intro { padding: 20px; }
+  .sq-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* ═══════════════════════════════════
    PM AGENT SKILLS CARD (Card 03)
    Port of product-management-agent-skills/index.html.
    Every selector is namespaced with pmk- so it cannot

@@ -52,6 +52,10 @@
         <i class="fas fa-bolt"></i>
         <span>Agent Skills</span>
       </a>
+      <a class="pf-nav-link" data-section="section-sidequests">
+        <i class="fas fa-compass"></i>
+        <span>Side Quests</span>
+      </a>
       <a class="pf-nav-link" data-section="section-resume">
         <i class="fas fa-briefcase"></i>
         <span>Resume</span>
@@ -101,16 +105,20 @@
             <span class="pill-num">03</span>
             <span class="pill-label">Agent Skills</span>
           </button>
-          <button class="deck-nav-pill" data-card="section-resume" data-index="3" title="Resume Card (04)">
+          <button class="deck-nav-pill" data-card="section-sidequests" data-index="3" title="Side Quests Card (04)">
             <span class="pill-num">04</span>
+            <span class="pill-label">Side Quests</span>
+          </button>
+          <button class="deck-nav-pill" data-card="section-resume" data-index="4" title="Resume Card (05)">
+            <span class="pill-num">05</span>
             <span class="pill-label">Resume</span>
           </button>
-          <button class="deck-nav-pill" data-card="section-recs" data-index="4" title="Recommendations Card (05)">
-            <span class="pill-num">05</span>
+          <button class="deck-nav-pill" data-card="section-recs" data-index="5" title="Recommendations Card (06)">
+            <span class="pill-num">06</span>
             <span class="pill-label">Recommendations</span>
           </button>
-          <button class="deck-nav-pill" data-card="section-contact" data-index="5" title="Contact Card (06)">
-            <span class="pill-num">06</span>
+          <button class="deck-nav-pill" data-card="section-contact" data-index="6" title="Contact Card (07)">
+            <span class="pill-num">07</span>
             <span class="pill-label">Contact</span>
           </button>
         </nav>
@@ -708,9 +716,87 @@
         </article>
 
         <!-- ══════════════════════════════
-             CARD 04: RESUME
+             CARD 04: SIDE QUESTS
+             To add a project: copy one .sq-card block into .sq-grid,
+             set its --c colour and data-cat. To add a category: add one filter
+             button in .sq-filters with the same data-filter value.
         ══════════════════════════════ -->
-        <article class="pf-card" id="section-resume" data-card-index="3" data-card-theme="indigo" data-card-title="EXPERIENCE &amp; SKILLS" data-card-category="CAREER &amp; CREDENTIALS" role="tabpanel" aria-labelledby="tab-resume">
+        <article class="pf-card" id="section-sidequests" data-card-index="3" data-card-theme="holo" data-card-title="SIDE QUESTS" data-card-category="SIDE PROJECTS · EVERYDAY FRICTION" role="tabpanel" aria-labelledby="tab-sidequests">
+          <div class="card-glass-frame">
+
+            <div class="card-artistic-header">
+              <div class="card-header-left">
+                <span class="card-folio-tag"><i class="fas fa-compass"></i> SIDE QUESTS</span>
+              </div>
+              <div class="card-header-right">
+              </div>
+            </div>
+
+            <div class="card-body-content">
+              <div class="sq-scope">
+
+                <div class="sq-intro">
+                  <div class="pf-label">Side Quests</div>
+                  <h2 class="sq-title">Everyday annoyances, <em>fixed for fun.</em></h2>
+                  <p class="sq-lede">After years of building products, you start seeing friction everywhere—the form that asks for too much, the weekly task that takes an hour longer than it should, the clunky workaround everyone has quietly accepted.</p>
+                  <p class="sq-lede">Side Quests is where I smooth out some of those rough edges. Some of these projects tackle everyday annoyances, while others solve workflow problems I’ve run into at work. Not everything here uses AI—just simple, thoughtful tools built to make life a little easier.</p>
+
+                  <div class="sq-principles">
+                    <div class="sq-principle"><span class="sq-principle-num">01</span><b>Find the friction</b><small>Start from a real, felt problem rather than a technology.</small></div>
+                    <div class="sq-principle"><span class="sq-principle-num">02</span><b>Build the smallest fix</b><small>The simplest thing that removes the pain, nothing more.</small></div>
+                    <div class="sq-principle"><span class="sq-principle-num">03</span><b>Ship it and let it be used</b><small>Live, free and open, so the idea gets tested for real.</small></div>
+                  </div>
+                </div>
+
+                <div class="bd-section-tag">The quest log</div>
+
+                <div class="sq-filters" role="group" aria-label="Filter side quests">
+                  <button class="sq-chip sq-active" type="button" data-filter="all">All</button>
+                  <button class="sq-chip" type="button" data-filter="life">Everyday life</button>
+                  <button class="sq-chip" type="button" data-filter="delivery">Program delivery</button>
+                </div>
+
+                <div class="sq-grid" id="sqGrid">
+
+                  <div class="sq-card" data-cat="life" style="--c:#7c3aed">
+                    <span class="sq-cat">Everyday life</span>
+                    <h3>new-year-new-branch</h3>
+                    <p>Free, private New Year resolution generator: 10,000 ideas across 7 life areas, plus 10,000 names to give your year. Lock the ones you like, then copy or print the list.</p>
+                    <div class="bd-why"><b>Friction</b>The blank page every January, and goal apps that ask for an email before they help.</div>
+                    <div class="bd-tags"><code>Vanilla JS</code><code>Static site</code><code>Privacy-first</code></div>
+                    <div class="sq-links">
+                      <a class="sq-demo" href="https://alihabbache.github.io/new-year-new-branch/" target="_blank" rel="noopener">Live demo →</a>
+                      <a class="sq-repo" href="https://github.com/alihabbache/new-year-new-branch" target="_blank" rel="noopener">View repo →</a>
+                    </div>
+                  </div>
+
+                  <div class="sq-card" data-cat="delivery" style="--c:#0284c7">
+                    <span class="sq-cat">Program delivery</span>
+                    <h3>multi-squad-program-charter</h3>
+                    <p>Charter-as-code command center for multi-squad programs: squad boundaries, interface agreements, a non-goals guardrail and a scope-creep simulator that returns a verdict.</p>
+                    <div class="bd-why"><b>Friction</b>Squads stalling on shared databases, verbal dependencies and unchecked scope requests.</div>
+                    <div class="bd-tags"><code>HTML</code><code>Team Topologies</code><code>Python</code></div>
+                    <div class="sq-links">
+                      <a class="sq-demo" href="https://alihabbache.github.io/multi-squad-program-charter/" target="_blank" rel="noopener">Live demo →</a>
+                      <a class="sq-repo" href="https://github.com/alihabbache/multi-squad-program-charter" target="_blank" rel="noopener">View repo →</a>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="bd-cta"><a href="https://github.com/alihabbache" target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-github"></i> More quests on GitHub</a></div>
+
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+        
+        <!-- ══════════════════════════════
+             CARD 05: RESUME
+        ══════════════════════════════ -->
+        <article class="pf-card" id="section-resume" data-card-index="4" data-card-theme="indigo" data-card-title="EXPERIENCE &amp; SKILLS" data-card-category="CAREER &amp; CREDENTIALS" role="tabpanel" aria-labelledby="tab-resume">
           <div class="card-glass-frame">
 
             <div class="card-artistic-header">
@@ -969,9 +1055,9 @@
         </article>
 
         <!-- ══════════════════════════════
-             CARD 05: RECOMMENDATIONS
+             CARD 06: RECOMMENDATIONS
         ══════════════════════════════ -->
-        <article class="pf-card" id="section-recs" data-card-index="4" data-card-theme="purple" data-card-title="RECOMMENDATIONS" data-card-category="PEER &amp; EXECUTIVE FEEDBACK" role="tabpanel" aria-labelledby="tab-reviews">
+        <article class="pf-card" id="section-recs" data-card-index="5" data-card-theme="purple" data-card-title="RECOMMENDATIONS" data-card-category="PEER &amp; EXECUTIVE FEEDBACK" role="tabpanel" aria-labelledby="tab-reviews">
           <div class="card-glass-frame">
 
             <div class="card-artistic-header">
@@ -1252,9 +1338,9 @@
         </article>
 
         <!-- ══════════════════════════════
-             CARD 06: CONTACT
+             CARD 07: CONTACT
         ══════════════════════════════ -->
-        <article class="pf-card" id="section-contact" data-card-index="5" data-card-theme="emerald" data-card-title="GET IN TOUCH" data-card-category="LET'S CONNECT" role="tabpanel" aria-labelledby="tab-contact">
+        <article class="pf-card" id="section-contact" data-card-index="6" data-card-theme="emerald" data-card-title="GET IN TOUCH" data-card-category="LET'S CONNECT" role="tabpanel" aria-labelledby="tab-contact">
           <div class="card-glass-frame">
 
             <div class="card-artistic-header">
@@ -1377,10 +1463,29 @@
   <div class="mobile-nav-btn active" data-section="section-about"><i class="fas fa-user"></i><span>About</span></div>
   <div class="mobile-nav-btn" data-section="section-builds"><i class="fas fa-code-branch"></i><span>Builds</span></div>
   <div class="mobile-nav-btn" data-section="section-skills"><i class="fas fa-bolt"></i><span>Skills</span></div>
+  <div class="mobile-nav-btn" data-section="section-sidequests"><i class="fas fa-compass"></i><span>Side Quests</span></div>
   <div class="mobile-nav-btn" data-section="section-resume"><i class="fas fa-briefcase"></i><span>Resume</span></div>
   <div class="mobile-nav-btn" data-section="section-recs"><i class="fas fa-comment-alt"></i><span>Recommendations</span></div>
   <div class="mobile-nav-btn" data-section="section-contact"><i class="fas fa-at"></i><span>Contact</span></div>
 </nav>
+
+<!-- Side Quests filter -->
+<script>
+(function () {
+  var chips = document.querySelectorAll('.sq-chip');
+  var cards = document.querySelectorAll('#sqGrid .sq-card');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var f = chip.getAttribute('data-filter');
+      chips.forEach(function (c) { c.classList.toggle('sq-active', c === chip); });
+      cards.forEach(function (card) {
+        card.hidden = f !== 'all' && card.getAttribute('data-cat') !== f;
+      });
+    });
+  });
+})();
+</script>
+
 
 <!-- PM Agent Skills script -->
 <script>
@@ -1795,12 +1900,13 @@
   var isTransitioning = false;
 
   var cardMeta = [
-    { id: 'section-about',   num: '01', title: 'ABOUT & STRATEGY',    theme: 'blue',    hint: 'Card 1 of 6 · Strategy & Overview' },
-    { id: 'section-builds',  num: '02', title: 'BUILDS & EXPERIMENTS', theme: 'sky',     hint: 'Card 2 of 6 · What I\'ve Built' },
-    { id: 'section-skills',  num: '03', title: 'PM AGENT SKILLS',     theme: 'teal',    hint: 'Card 3 of 6 · Agent Skills' },
-    { id: 'section-resume',  num: '04', title: 'EXPERIENCE & SKILLS', theme: 'indigo',  hint: 'Card 4 of 6 · Career & Credentials' },
-    { id: 'section-recs',    num: '05', title: 'RECOMMENDATIONS',    theme: 'purple',  hint: 'Card 5 of 6 · Endorsements' },
-    { id: 'section-contact', num: '06', title: 'GET IN TOUCH',        theme: 'emerald', hint: 'Card 6 of 6 · Let\'s Connect' }
+    { id: 'section-about',   num: '01', title: 'ABOUT & STRATEGY',    theme: 'blue',    hint: 'Card 1 of 7 · Strategy & Overview' },
+    { id: 'section-builds',  num: '02', title: 'BUILDS & EXPERIMENTS', theme: 'sky',     hint: 'Card 2 of 7 · What I\'ve Built' },
+    { id: 'section-skills',  num: '03', title: 'PM AGENT SKILLS',     theme: 'teal',    hint: 'Card 3 of 7 · Agent Skills' },
+    { id: 'section-sidequests', num: '04', title: 'SIDE QUESTS',      theme: 'holo',    hint: 'Card 4 of 7 · Side Projects' },
+    { id: 'section-resume',  num: '05', title: 'EXPERIENCE & SKILLS', theme: 'indigo',  hint: 'Card 5 of 7 · Career & Credentials' },
+    { id: 'section-recs',    num: '06', title: 'RECOMMENDATIONS',    theme: 'purple',  hint: 'Card 6 of 7 · Endorsements' },
+    { id: 'section-contact', num: '07', title: 'GET IN TOUCH',        theme: 'emerald', hint: 'Card 7 of 7 · Let\'s Connect' }
   ];
 
   function updateSliderPosition(idx) {
