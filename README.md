@@ -25,4 +25,3 @@ I operate at the intersection of systems architecture, applied AI, and developer
 * **Product-Led Growth (PLG) & Telemetry:** Instrumenting activation funnels and user journey diagnostics to turn complex enterprise platforms into self-serve value.
 
 📫 **Connect:** [LinkedIn](https://www.linkedin.com/in/alihabbache) · [Portfolio](https://www.alihabbache.com)
-
