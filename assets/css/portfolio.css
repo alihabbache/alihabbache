@@ -692,8 +692,8 @@ ul { list-style: none; }
 /* Hero Wrap filling full width */
 .hero-wrap {
   display: grid;
-  grid-template-columns: 1fr 310px;
-  gap: 36px;
+  grid-template-columns: 1fr 380px;
+  gap: 32px;
   align-items: start;
   width: 100%;
   max-width: 100%;
@@ -706,7 +706,7 @@ ul { list-style: none; }
 
 .hero-right {
   width: 100%;
-  max-width: 320px;
+  max-width: 380px;
   flex-shrink: 0;
 }
 
@@ -884,7 +884,7 @@ ul { list-style: none; }
 }
 
 .hero-card-body {
-  padding: 24px;
+  padding: 24px 20px;
   border-top: 1px solid var(--border);
 }
 
@@ -906,8 +906,8 @@ ul { list-style: none; }
 }
 
 .hero-card-tags {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 6px;
   margin-bottom: 18px;
 }
@@ -915,8 +915,10 @@ ul { list-style: none; }
 .tag {
   display: inline-flex;
   align-items: center;
-  padding: 4px 10px;
-  font-size: 11px;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 4px 8px;
+  font-size: 10.5px;
   font-weight: 600;
   border-radius: 20px;
   transition: all 0.2s ease;
@@ -935,6 +937,23 @@ ul { list-style: none; }
   color: var(--muted);
   padding-top: 14px;
   border-top: 1px solid var(--border);
+}
+
+.hero-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.hero-card-meta i {
+  width: 12px;
+  margin: 0 -2.5px;
+  font-size: 11px;
+  text-align: center;
+  flex-shrink: 0;
 }
 
 .status-dot {
@@ -1128,6 +1147,25 @@ ul { list-style: none; }
   color: var(--text);
   line-height: 1.75;
 }
+.timeline-roles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 4px;
+}
+
+.timeline-roles li {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.timeline-roles li strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+
 
 .timeline-bullets {
   margin-top: 10px;
@@ -1574,6 +1612,7 @@ ul { list-style: none; }
 }
 
 @media (max-width: 720px) {
+  .hero-card-tags { grid-template-columns: 1fr; }
   .deck-topbar {
     flex-wrap: wrap;
     gap: 10px;
@@ -2713,48 +2752,6 @@ ul { list-style: none; }
        margin: 12px 0 20px;
      }
  
-     /* Recruiter & Value Section */
-     .pmk-recruiter-section {
-       background: #ffffff;
-       border: 1px solid var(--border);
-       border-radius: var(--radius-lg);
-       padding: 48px;
-       margin-bottom: 80px;
-       box-shadow: var(--shadow-sm);
-     }
- 
-     .pmk-recruiter-grid {
-       display: grid;
-       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-       gap: 32px;
-       margin-top: 32px;
-     }
- 
-     .pmk-value-card {
-       background: #f8fafc;
-       border: 1px solid var(--border);
-       border-radius: var(--radius);
-       padding: 24px;
-     }
- 
-     .pmk-value-icon {
-       font-size: 28px;
-       margin-bottom: 16px;
-       display: inline-block;
-     }
- 
-     .pmk-value-title {
-       font-size: 18px;
-       font-weight: 700;
-       margin-bottom: 8px;
-     }
- 
-     .pmk-value-desc {
-       color: var(--text-muted);
-       font-size: 14px;
-       line-height: 1.6;
-     }
- 
      /* Toast Notification */
      .pmk-toast {
        position: fixed;
@@ -2817,9 +2814,6 @@ ul { list-style: none; }
        }
        .pmk-skills-grid {
          grid-template-columns: 1fr;
-       }
-       .pmk-recruiter-section {
-         padding: 24px;
        }
        .pmk-nav-links {
          display: none;
@@ -2894,6 +2888,8 @@ ul { list-style: none; }
   background-clip: text;
 }
 .pmk-scope .pmk-hero-title {
+  font-size: clamp(26px, 3.4vw, 40px);
+  letter-spacing: -1px;
   background: linear-gradient(135deg, #0f172a 0%, #4f46e5 55%, #0891b2 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -2946,10 +2942,6 @@ ul { list-style: none; }
   background: linear-gradient(180deg, rgba(139, 92, 246, 0.08), #fff 45%);
   border-color: #8b5cf6;
   box-shadow: 0 16px 38px rgba(99, 102, 241, 0.16);
-}
-.pmk-scope .pmk-recruiter-section {
-  background: linear-gradient(180deg, rgba(139, 92, 246, 0.05), #fff 40%);
-  border-color: rgba(124, 58, 237, 0.18);
 }
 
 @media (max-width: 640px) {
