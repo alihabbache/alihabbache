@@ -2848,3 +2848,126 @@ ul { list-style: none; }
        }
      }
    
+
+/* ═══════════════════════════════════
+   HOLO LIGHT THEME for Builds (02) and Agent Skills (03)
+   Same look as Side Quests: grid + gradient hero panel,
+   gradient accents, tinted glass cards. Loaded last so it
+   overrides the original card styles.
+═══════════════════════════════════ */
+:root { --holo: linear-gradient(135deg, #6366f1, #8b5cf6 55%, #06b6d4); }
+
+/* Hero panels */
+.bd-header,
+.pmk-scope .pmk-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 32px;
+  border-radius: 20px;
+  border: 1px solid rgba(124, 58, 237, 0.18);
+  background:
+    linear-gradient(rgba(79, 70, 229, 0.045) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(79, 70, 229, 0.045) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(135deg, rgba(139, 92, 246, 0.10), rgba(6, 182, 212, 0.08) 55%, #fff);
+  box-shadow: 0 18px 44px rgba(79, 70, 229, 0.08);
+}
+.bd-header::after,
+.pmk-scope .pmk-hero::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6, #06b6d4, #10b981);
+}
+.bd-header { margin-bottom: 8px; }
+.pmk-scope .pmk-hero { padding: 44px 32px 32px; margin-bottom: 8px; }
+
+/* Gradient headline accents */
+.bd-title em {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6 45%, #06b6d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.pmk-scope .pmk-hero-title {
+  background: linear-gradient(135deg, #0f172a 0%, #4f46e5 55%, #0891b2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.bd-section-tag::before { background: linear-gradient(180deg, #6366f1, #06b6d4); }
+
+/* Builds: tinted cards with a gradient accent bar */
+.bd-node {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 6%, white), #fff 45%);
+  border-color: color-mix(in srgb, var(--c) 22%, var(--border));
+}
+.bd-node::before { background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 40%, #06b6d4)); }
+.bd-node:hover { box-shadow: 0 16px 38px color-mix(in srgb, var(--c) 18%, transparent); }
+.bd-dot { box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 14%, transparent), 0 0 14px color-mix(in srgb, var(--c) 35%, transparent); }
+
+/* Agent Skills: badge, buttons, stats, cards, filters */
+.pmk-scope .pmk-hero-badge {
+  background: rgba(139, 92, 246, 0.10);
+  border-color: rgba(139, 92, 246, 0.30);
+  color: #6d28d9;
+}
+.pmk-scope .pmk-btn-primary { background: var(--holo); }
+.pmk-scope .pmk-btn-primary:hover { background: var(--holo); box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3); }
+.pmk-scope .pmk-stats-bar {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04), 0 8px 22px rgba(79, 70, 229, 0.07);
+  backdrop-filter: blur(8px);
+}
+.pmk-scope .pmk-pill.pmk-active {
+  background: var(--holo);
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.28);
+}
+.pmk-scope .pmk-pill:hover { border-color: #8b5cf6; }
+.pmk-scope .pmk-skill-card,
+.pmk-scope .pmk-lifecycle-card {
+  background: linear-gradient(180deg, rgba(139, 92, 246, 0.05), #fff 45%);
+  border-color: rgba(124, 58, 237, 0.18);
+}
+.pmk-scope .pmk-skill-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6, #06b6d4);
+}
+.pmk-scope .pmk-skill-card:hover,
+.pmk-scope .pmk-lifecycle-card:hover {
+  background: linear-gradient(180deg, rgba(139, 92, 246, 0.08), #fff 45%);
+  border-color: #8b5cf6;
+  box-shadow: 0 16px 38px rgba(99, 102, 241, 0.16);
+}
+.pmk-scope .pmk-recruiter-section {
+  background: linear-gradient(180deg, rgba(139, 92, 246, 0.05), #fff 40%);
+  border-color: rgba(124, 58, 237, 0.18);
+}
+
+@media (max-width: 640px) {
+  .bd-header, .pmk-scope .pmk-hero { padding: 20px; }
+}
+
+/* Keep the 7-pill switcher on one line; let the long category label truncate instead */
+.deck-nav-pill { white-space: nowrap; }
+.deck-meta { min-width: 0; }
+.deck-category-badge { max-width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Keep the pill switcher in the same place on every card: equal-width side columns */
+.deck-meta { flex: 1 1 0; }
+.deck-stepper-btns { flex: 1 1 0; justify-content: flex-end; }
+.pf-main { min-width: 0; }
+@media (max-width: 1120px) {
+  .deck-topbar { flex-wrap: wrap; }
+  .deck-switcher-nav { order: 3; width: 100%; justify-content: space-between; overflow-x: auto; }
+  .deck-nav-pill { flex: 1; justify-content: center; }
+}
+@media (max-width: 900px) {
+  .deck-nav-pill .pill-num { display: none; }
+}
+@media (max-width: 900px) and (min-width: 721px) {
+  .deck-nav-pill { padding: 6px 8px; }
+}
