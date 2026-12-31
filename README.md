@@ -1,8 +1,8 @@
 ### Hi, I'm ALi Habbache 👋
 
-**Technical Product Manager @ IBM Software** | Building **Agentic AI**, **Model Context Protocol (MCP)** integrations, and **Autonomous DevSecOps** workflows | **MSc in DevOps and Cloud Computing (Starting April 2027)**
+**Technical Product Manager @ IBM Software** | **Developer Platforms & DevSecOps** | Exploring **Agentic AI** and **Model Context Protocol (MCP)** Through Prototyping | **MSc in DevOps and Cloud Computing**
 
-I operate at the intersection of systems architecture, applied AI, and developer experience (DevEx)—designing and prototyping multi-agent systems that eliminate friction across the software development lifecycle (SDLC).
+I operate at the intersection of systems architecture, applied AI, and developer experience (DevEx), designing and prototyping multi-agent systems that eliminate friction across the software development lifecycle (SDLC).
 
 ---
 
