@@ -1,4 +1,4 @@
-### Hi, I'm ALi Habbache 👋
+### Hello, I'm ALi Habbache 👋🏻
 
 Technical Product Manager @ IBM Software | Developer Platforms & DevSecOps | Exploring Agentic AI and Model Context Protocol (MCP) Through Prototyping | MSc in DevOps and Cloud Computing
 
