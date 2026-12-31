@@ -20,7 +20,7 @@ I operate at the intersection of systems architecture, applied AI, and developer
 ---
 
 ### Core Focus Areas
-* **Agentic SDLC & MCP Orchestration:** Designing deterministic tool-calling interfaces and guardrails connecting LLMs to CI/CD pipelines, issue trackers, and observability telemetry.
+* **Agentic SDLC & MCP Prototyping:** Prototyping deterministic tool-calling interfaces and guardrails connecting LLMs to CI/CD pipelines, issue trackers, and observability telemetry, exploring MCP and AI agent direction hands-on.
 * **Developer Experience (DevEx) & Value Stream Intelligence:** Reducing inner- and outer-loop friction across planning, build, test, security, and deployment workflows.
 * **Product-Led Growth (PLG) & Telemetry:** Instrumenting activation funnels and user journey diagnostics to turn complex enterprise platforms into self-serve value.
 
